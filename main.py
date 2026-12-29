@@ -1,7 +1,7 @@
 """Entry for make.fun bounty: One Image: The Cat Who Definitely Didn't Touch the Sofa.
 
-Writes exactly one image, entry.png, to $MAKEFUN_OUTPUT_DIR (or the
-current directory when that variable is not set).
+Writes exactly one image to /output/entry.png, where the grader looks
+for it ($MAKEFUN_OUTPUT_DIR overrides the directory for local runs).
 """
 
 import os
@@ -40,7 +40,7 @@ def main() -> int:
         print(f"image is {byte_count} bytes, over the 1 MiB gate", file=sys.stderr)
         return 1
 
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", ".")).expanduser()
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")).expanduser()
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / "entry.png"
     shutil.copyfile(SOURCE, target)
